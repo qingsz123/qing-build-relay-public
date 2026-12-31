@@ -1,1 +1,1 @@
-publish 2026-12-31 encrypted mirror
+publish 2026-12-31 QingAI encrypted mirror
