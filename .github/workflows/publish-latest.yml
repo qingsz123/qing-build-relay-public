@@ -1,0 +1,33 @@
+name: publish-latest-qing-mirror
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-latest.yml'
+      - 'trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish encrypted Qing latest package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC_URL: https://aka.doubaocdn.com/s/7YzhQSCrDb
+        run: |
+          set -euo pipefail
+          TAG="qing-20261231-001504"
+          FILE="Qing_latest.enc"
+          curl -L --fail --retry 3 -o "$FILE" "$SRC_URL"
+          ls -lh "$FILE"
+          printf '%s\n' '{"original_zip":"Qing_home_latest_20261231.zip","original_sha256":"19510d620cb30c4f4240eadc7ff61f4149850540737132cbb12ef99f20ae7943","encrypted_asset":"Qing_latest.enc","build_tag":"build-20261231-001504"}' > latest.json
+          gh release create "$TAG" "$FILE" latest.json \
+            --repo "${{ github.repository }}" \
+            --title "Qing latest encrypted build $TAG" \
+            --notes "Encrypted Qing build cache. Decrypt with the local sync key on your computers."
+          echo "Published $TAG"
