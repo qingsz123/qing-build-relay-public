@@ -18,14 +18,14 @@ jobs:
       - name: Publish encrypted Qing latest package
         env:
           GH_TOKEN: ${{ github.token }}
-          SRC_URL: https://aka.doubaocdn.com/s/2UlM5jfrFX
+          SRC_URL: https://aka.doubaocdn.com/s/nplp9g8bVl
         run: |
           set -euo pipefail
-          TAG="qingai-20261231-bomfix"
+          TAG="qingai-20261231-webfix"
           FILE="Qing_latest.enc"
           curl -L --fail --retry 3 -o "$FILE" "$SRC_URL"
           ls -lh "$FILE"
-          printf '%s\n' '{"original_zip":"QingAI_build_20261231_bomfix.zip","original_sha256":"efcbf69821e4bc179e6501e078f85afb93a178340674232a25f796168bd8f489","encrypted_asset":"Qing_latest.enc","build_tag":"build-20261231-bomfix"}' > latest.json
+          printf '%s\n' '{"original_zip":"QingAI_build_20261231_webfix.zip","original_sha256":"b1daf9584db6d5b130414d2b33fd103755aaabdc4192fa1bd8a0f189cb5ed8f2","encrypted_asset":"Qing_latest.enc","build_tag":"build-20261231-webfix"}' > latest.json
           gh release create "$TAG" "$FILE" latest.json \
             --repo "${{ github.repository }}" \
             --title "QingAI latest encrypted build $TAG" \
