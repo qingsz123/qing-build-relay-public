@@ -18,16 +18,17 @@ jobs:
       - name: Publish encrypted Qing latest package
         env:
           GH_TOKEN: ${{ github.token }}
-          SRC_URL: https://aka.doubaocdn.com/s/FZUuh5dtfM
+          SRC_URL: https://aka.doubaocdn.com/s/5j2xdf7892
         run: |
           set -euo pipefail
-          TAG="qingai-20261231-batch"
+          TAG="build-20261231-webui"
           FILE="Qing_latest.enc"
           curl -L --fail --retry 3 -o "$FILE" "$SRC_URL"
           ls -lh "$FILE"
-          printf '%s\n' '{"original_zip":"QingAI_build_20261231_batch.zip","original_sha256":"f89463da69f0fef788fe187afe087ada615f2a47e51e9b8db4ac58391bef3890","encrypted_asset":"Qing_latest.enc","build_tag":"build-20261231-batch"}' > latest.json
+          printf '%s\n' '{"original_zip":"QingAI_build_20261231_webui.zip","original_sha256":"21c54e2264762b96623144a8e1119b637f2b6b9fcb5f70fcb8d534ef070e507f","encrypted_asset":"Qing_latest.enc","build_tag":"build-20261231-webui"}' > latest.json
           gh release create "$TAG" "$FILE" latest.json \
             --repo "${{ github.repository }}" \
             --title "QingAI latest encrypted build $TAG" \
-            --notes "Encrypted QingAI build cache. Decrypt with the local sync key on your computers."
+            --notes "Encrypted QingAI build cache. Decrypt with the local sync key on your computers." \
+            --latest
           echo "Published $TAG"
