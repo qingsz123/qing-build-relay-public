@@ -23,7 +23,7 @@ jobs:
           set -euo pipefail
           TAG="build-20270101-stl"
           FILE="Qing_latest.enc"
-          curl -L --fail --retry 3 -o "$FILE" "$SRC_URL"
+          curl --http1.1 -L --fail --retry 5 --retry-delay 2 --retry-all-errors -o "$FILE" "$SRC_URL"
           ls -lh "$FILE"
           printf '%s\n' '{"original_zip":"QingAI_build_20270101_stl.zip","original_sha256":"188272531d9d946942a5e8b1461b908605e79fd0acdbb677cf083266447833b4","encrypted_asset":"Qing_latest.enc","build_tag":"build-20270101-stl"}' > latest.json
           gh release create "$TAG" "$FILE" latest.json \
