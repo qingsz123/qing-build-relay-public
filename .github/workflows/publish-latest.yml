@@ -18,14 +18,14 @@ jobs:
       - name: Publish encrypted Qing latest package
         env:
           GH_TOKEN: ${{ github.token }}
-          SRC_URL: https://aka.doubaocdn.com/s/eyFxpksgL9
+          SRC_URL: https://aka.doubaocdn.com/s/7MDyKR867r
         run: |
           set -euo pipefail
-          TAG="build-20270101-mold-eval"
+          TAG="build-20270101-stl"
           FILE="Qing_latest.enc"
           curl -L --fail --retry 3 -o "$FILE" "$SRC_URL"
           ls -lh "$FILE"
-          printf '%s\n' '{"original_zip":"QingAI_build_20270101_mold_eval.zip","original_sha256":"5b277ff698f61d0c5c952bb24683297c99cb7c19fa9631fabdadffe870766de2","encrypted_asset":"Qing_latest.enc","build_tag":"build-20270101-mold-eval"}' > latest.json
+          printf '%s\n' '{"original_zip":"QingAI_build_20270101_stl.zip","original_sha256":"188272531d9d946942a5e8b1461b908605e79fd0acdbb677cf083266447833b4","encrypted_asset":"Qing_latest.enc","build_tag":"build-20270101-stl"}' > latest.json
           gh release create "$TAG" "$FILE" latest.json \
             --repo "${{ github.repository }}" \
             --title "QingAI latest encrypted build $TAG" \
